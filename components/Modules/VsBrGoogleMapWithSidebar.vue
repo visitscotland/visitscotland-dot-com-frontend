@@ -6,8 +6,10 @@
             <div
                 v-if="isSidebarVisible"
                 class="vs-google-map-with-sidebar__sidebar"
+                :class="{ 'vs-google-map-with-sidebar__sidebar--error': isMapUnavailable }"
             >
                 <VsButton
+                    v-if="!isMapUnavailable"
                     class="vs-google-map-with-sidebar__sidebar-toggle-button d-xs-block d-md-none"
                     size="sm"
                     :variant="isSidebarVisible ? 'primary' : 'secondary'"
@@ -16,127 +18,136 @@
                 >
                     {{ configStore.getLabel('map', 'map.open-panel') }}
                 </VsButton>
-                <div class="vs-google-map-with-sidebar__sidebar-wrapper">
-                    <div class="vs-google-map-with-sidebar__sidebar-header">
-                        <VsButton
-                            size="sm"
-                            variant="subtle"
-                            icon-only
-                            icon="fa-regular fa-arrow-left"
-                            v-if="selectedCategory || selectedFeature"
-                            @click="selectedFeature ? unselectFeature() : resetMap()"
-                        >
-                            {{ selectedFeature ? configStore.getLabel('map', 'resetLocation') : configStore.getLabel('map', 'map.reset-filters') }}
-                        </VsButton>
-                        <VsHeading
-                            level="3"
-                            heading-style="heading-s"
-                            class="vs-google-map-with-sidebar__sidebar-heading"
-                            no-margins
-                        >
-                            {{ titleLabel }}
-                        </VsHeading>
-                        <VsButton
-                            size="sm"
-                            variant="subtle"
-                            icon-only
-                            icon="fa-regular fa-xmark"
-                            v-if="selectedCategory && selectedFeature"
-                            @click="resetMap"
-                        >
-                            {{ configStore.getLabel('map', 'map.reset-filters') }}
-                        </VsButton>
-                    </div>
-                    <div
-                        class="vs-google-map-with-sidebar__sidebar-body"
-                        ref="sidebarBody"
-                    >
-                        <div
-                            class="vs-google-map-with-sidebar__sidebar-category-select"
-                            v-if="!selectedCategory"
-                        >
-                            <button
-                                v-for="filter in filters"
-                                :key="filter.id"
-                                class="vs-google-map-with-sidebar__category-btn"
-                                @click="filterById(filter.id)"
-                            >
-                                <VsIcon
-                                    :icon="getIconDetails(filter.id).name"
-                                    class="vs-google-map-with-sidebar__category-icon me-050"
-                                />
-                                <span
-                                    class="vs-google-map-with-sidebar__category-label ms-100 no-margin"
-                                >
-                                    {{ filter.label }}
-                                </span>
-                            </button>
-                        </div>
-                        <div
-                            class="vs-google-map-with-sidebar__sidebar-feature-list"
-                            v-if="selectedCategory && !selectedFeature"
-                        >
-                            <button
-                                v-for="feature in visibleFeatures"
-                                :key="feature.properties.id"
-                                class="vs-google-map-with-sidebar__feature-list-btn vs-google-map-with-sidebar__category-btn"
-                                @click="handleFeatureClick(feature)"
-                                @mouseover="handleFeatureButtonMouseover(feature.properties.id)"
-                                @focusin="handleFeatureButtonMouseover(feature.properties.id)"
-                                @mouseout="handleFeatureButtonMouseout(feature.properties.id)"
-                                @focusout="handleFeatureButtonMouseout(feature.properties.id)"
-                            >
-                                <VsImg
-                                    v-if="feature.properties.image"
-                                    :src="`https://www.visitscotland.com/${feature.properties.image}`"
-                                    class="vs-google-map-with-sidebar__sidebar-feature-list-img aspect-ratio-3-2 rounded-1 object-fit-cover img-zoom-on-hover"
-                                    use-lazy-loading
-                                />
-                                <span
-                                    class="vs-google-map-with-sidebar__category-label ms-100 no-margin"
-                                >
-                                    {{ feature.properties.title }}
-                                </span>
-                            </button>
-                        </div>
-                        <div
-                            class="vs-google-map-with-sidebar__sidebar-feature-detail"
-                            role="dialog"
-                            v-if="selectedCategory && selectedFeature"
-                        >
-                            <VsImg
-                                v-if="selectedFeature.properties.image"
-                                :src="`https://www.visitscotland.com/${selectedFeature.properties.image}`"
-                                class="vs-google-map-with-sidebar__sidebar-feature-detail-img aspect-ratio-3-2 w-100 rounded-1 object-fit-cover img-zoom-on-hover"
-                            />
-                            <VsHeading
-                                level="4"
-                                heading-style="heading-s"
-                                class="vs-google-map-with-sidebar__sidebar-feature-detail-header no-margin"
-                            >
-                                {{ selectedFeature.properties.title }}
-                            </VsHeading>
-                            <VsBadge
-                                v-if="selectedFeature.properties.subtitle"
-                                variant="information"
-                                class="rounded-1 mt-075"
-                            >
-                                {{ selectedFeature.properties.subtitle }}
-                            </VsBadge>
-                            <VsBody
-                                v-if="selectedFeature.properties.description"
-                                v-html="selectedFeature.properties.description"
-                                class="mt-100"
-                            />
+                <div
+                    class="vs-google-map-with-sidebar__sidebar-wrapper"
+                    :class="{ 'p-150': isMapUnavailable }"
+                >
+                    <VsBrMapUnavailable
+                        v-if="isMapUnavailable"
+                        cta-href="#section-1"
+                    />
+                    <template v-else>
+                        <div class="vs-google-map-with-sidebar__sidebar-header">
                             <VsButton
-                                v-if="selectedFeature.properties.link"
-                                :href="selectedFeature.properties.link.link"
-                                class="vs-google-map-with-sidebar__sidebar-feature-detail-discover-btn mt-100 w-100"
+                                size="sm"
+                                variant="subtle"
+                                icon-only
+                                icon="fa-regular fa-arrow-left"
+                                v-if="selectedCategory || selectedFeature"
+                                @click="selectedFeature ? unselectFeature() : resetMap()"
                             >
-                                {{ selectedFeature.properties.link.label }}
+                                {{ selectedFeature ? configStore.getLabel('map', 'resetLocation') : configStore.getLabel('map', 'map.reset-filters') }}
+                            </VsButton>
+                            <VsHeading
+                                level="3"
+                                heading-style="heading-s"
+                                class="vs-google-map-with-sidebar__sidebar-heading"
+                                no-margins
+                            >
+                                {{ titleLabel }}
+                            </VsHeading>
+                            <VsButton
+                                size="sm"
+                                variant="subtle"
+                                icon-only
+                                icon="fa-regular fa-xmark"
+                                v-if="selectedCategory && selectedFeature"
+                                @click="resetMap"
+                            >
+                                {{ configStore.getLabel('map', 'map.reset-filters') }}
                             </VsButton>
                         </div>
-                    </div>
+                        <div
+                            class="vs-google-map-with-sidebar__sidebar-body"
+                            ref="sidebarBody"
+                        >
+                            <div
+                                class="vs-google-map-with-sidebar__sidebar-category-select"
+                                v-if="!selectedCategory"
+                            >
+                                <button
+                                    v-for="filter in filters"
+                                    :key="filter.id"
+                                    class="vs-google-map-with-sidebar__category-btn"
+                                    @click="filterById(filter.id)"
+                                >
+                                    <VsIcon
+                                        :icon="getIconDetails(filter.id).name"
+                                        class="vs-google-map-with-sidebar__category-icon me-050"
+                                    />
+                                    <span
+                                        class="vs-google-map-with-sidebar__category-label ms-100 no-margin"
+                                    >
+                                        {{ filter.label }}
+                                    </span>
+                                </button>
+                            </div>
+                            <div
+                                class="vs-google-map-with-sidebar__sidebar-feature-list"
+                                v-if="selectedCategory && !selectedFeature"
+                            >
+                                <button
+                                    v-for="feature in visibleFeatures"
+                                    :key="feature.properties.id"
+                                    class="vs-google-map-with-sidebar__feature-list-btn vs-google-map-with-sidebar__category-btn"
+                                    @click="handleFeatureClick(feature)"
+                                    @mouseover="handleFeatureButtonMouseover(feature.properties.id)"
+                                    @focusin="handleFeatureButtonMouseover(feature.properties.id)"
+                                    @mouseout="handleFeatureButtonMouseout(feature.properties.id)"
+                                    @focusout="handleFeatureButtonMouseout(feature.properties.id)"
+                                >
+                                    <VsImg
+                                        v-if="feature.properties.image"
+                                        :src="`https://www.visitscotland.com/${feature.properties.image}`"
+                                        class="vs-google-map-with-sidebar__sidebar-feature-list-img aspect-ratio-3-2 rounded-1 object-fit-cover img-zoom-on-hover"
+                                        use-lazy-loading
+                                    />
+                                    <span
+                                        class="vs-google-map-with-sidebar__category-label ms-100 no-margin"
+                                    >
+                                        {{ feature.properties.title }}
+                                    </span>
+                                </button>
+                            </div>
+                            <div
+                                class="vs-google-map-with-sidebar__sidebar-feature-detail"
+                                role="dialog"
+                                v-if="selectedCategory && selectedFeature"
+                            >
+                                <VsImg
+                                    v-if="selectedFeature.properties.image"
+                                    :src="`https://www.visitscotland.com/${selectedFeature.properties.image}`"
+                                    class="vs-google-map-with-sidebar__sidebar-feature-detail-img aspect-ratio-3-2 w-100 rounded-1 object-fit-cover img-zoom-on-hover"
+                                />
+                                <VsHeading
+                                    level="4"
+                                    heading-style="heading-s"
+                                    class="vs-google-map-with-sidebar__sidebar-feature-detail-header no-margin"
+                                >
+                                    {{ selectedFeature.properties.title }}
+                                </VsHeading>
+                                <VsBadge
+                                    v-if="selectedFeature.properties.subtitle"
+                                    variant="information"
+                                    class="rounded-1 mt-075"
+                                >
+                                    {{ selectedFeature.properties.subtitle }}
+                                </VsBadge>
+                                <VsBody
+                                    v-if="selectedFeature.properties.description"
+                                    v-html="selectedFeature.properties.description"
+                                    class="mt-100"
+                                />
+                                <VsButton
+                                    v-if="selectedFeature.properties.link"
+                                    :href="selectedFeature.properties.link.link"
+                                    class="vs-google-map-with-sidebar__sidebar-feature-detail-discover-btn mt-100 w-100"
+                                >
+                                    {{ selectedFeature.properties.link.label }}
+                                </VsButton>
+                            </div>
+                        </div>
+                    </template>
                 </div>
             </div>
             <div
@@ -155,6 +166,7 @@
             <VsGoogleMap
                 ref="googleMap"
                 class="vs-google-map-with-sidebar__map"
+                :class="{ 'vs-google-map-with-sidebar__map--error': isMapUnavailable }"
                 :api-key="configStore.googleMapApiKey"
                 :center="{
                     lat: 57.7,
@@ -163,17 +175,19 @@
                 :zoom="6.5"
                 map-id="b55b94a250e703072014702e"
                 :map-bounds="{
-                    north: 61.3,
-                    south: 54.6,
+                    north: 63,
+                    south: 53.5,
                     west: -8.7,
                     east: 2,
                 }"
                 :google-maps-options="{
                     clickableIcons: false,
+                    isFractionalZoomEnabled: true,
                     renderingTypeVector: true,
                 }"
                 :language-code="`${configStore.locale}`"
                 :ui-labels="uiLabels"
+                :is-fullscreen-enabled="!isMobile"
             >
                 <template #vs-google-map-marker>
                     <VsGoogleMapMarker
@@ -221,6 +235,7 @@ import {
     VsRow,
 } from '@visitscotland/component-library/components';
 import {
+    onBeforeUnmount,
     onMounted,
     ref,
     watch,
@@ -231,6 +246,8 @@ import { FULL_SHADED_PLACES, SHADED_AREA_STYLE } from '~/main-map-constants.ts';
 
 import useConfigStore from '~/stores/configStore.ts';
 import formatLink from '~/composables/formatLink.ts';
+import checkFlag from '~/composables/checkFlags.ts';
+import VsBrMapUnavailable from './VsBrMapUnavailable.vue';
 import type { BrxmFeature, MapSidebarFilter } from '~/types/types';
 
 const configStore = useConfigStore();
@@ -245,6 +262,9 @@ const uiLabels = {
 };
 
 const isSidebarVisible = ref<boolean>(true);
+const isMobile = ref<boolean>(false);
+
+const isMapUnavailable = ref<boolean>(false);
 
 // Destinations in multiple categories may come through as polygons in every
 // category. Outside of regions, show them as a pin at their centre instead.
@@ -337,6 +357,22 @@ watch([selectedCategory, selectedFeature, hoveredRegionId], () => {
 // Draw the region polygons using the map's data layer once the map is ready.
 // https://developers.google.com/maps/documentation/javascript/datalayer
 onMounted(async() => {
+    isMobile.value = window.innerWidth < 768;
+
+    // https://developers.google.com/maps/documentation/javascript/events#auth-errors
+    (window as any).gm_authFailure = () => {
+        isMapUnavailable.value = checkFlag('use-google-map');
+    };
+
+    try {
+        await google.maps.importLibrary('maps');
+    } catch {
+        // Catch google maps unavailable error
+        // Could be triggered by network issues, google outage or adblocker
+        isMapUnavailable.value = checkFlag('use-google-map');
+        return;
+    }
+
     await customElements.whenDefined('gmp-map');
 
     map = googleMap.value?.$el?.querySelector('gmp-map')?.innerMap;
@@ -413,6 +449,10 @@ onMounted(async() => {
         filterById('regions');
         handleFeatureClick(region);
     });
+});
+
+onBeforeUnmount(() => {
+    delete (window as any).gm_authFailure;
 });
 
 const titleLabel = computed(() => {
@@ -528,6 +568,17 @@ function handleMouseOut(id: string) {
             height: 40rem;
             width: 100%;
             display: block;
+
+            &--error {
+                position: absolute;
+                inset: 0;
+                height: auto;
+                background: #E5E5E5;
+
+                > * {
+                    visibility: hidden;
+                }
+            }
         }
 
         &__marker {
@@ -583,7 +634,23 @@ function handleMouseOut(id: string) {
             @media screen and (min-width: 768px) {
                 width: 22.5rem;
             }
-            
+
+            // Let the sidebar size to the error panel rather than the
+            // fixed 22.5rem sidebar width, so the panel's max-width applies.
+            &--error {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin: 1rem;
+                min-height: 38rem;
+                max-height: none;
+                max-width: none;
+
+                @media screen and (min-width: 768px) {
+                    width: auto;
+                }
+            }
+
             &-wrapper {
                 background: #fff;
                 border-radius: 0.625rem;
