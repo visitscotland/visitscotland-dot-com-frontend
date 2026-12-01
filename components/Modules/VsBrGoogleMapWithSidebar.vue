@@ -565,6 +565,9 @@ function handleMouseOut(id: string) {
             display: block;
 
             &--error {
+                position: absolute;
+                inset: 0;
+                height: auto;
                 background: #E5E5E5;
 
                 > * {
@@ -630,6 +633,12 @@ function handleMouseOut(id: string) {
             // Let the sidebar size to the error panel rather than the
             // fixed 22.5rem sidebar width, so the panel's max-width applies.
             &--error {
+                position: relative;
+                top: auto;
+                left: auto;
+                margin: 1rem;
+                min-height: 38rem;
+                max-height: none;
                 max-width: none;
 
                 @media screen and (min-width: 768px) {
