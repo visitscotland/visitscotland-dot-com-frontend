@@ -3480,9 +3480,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@visitscotland/component-library@npm:5.85.0":
-  version: 5.85.0
-  resolution: "@visitscotland/component-library@npm:5.85.0"
+"@visitscotland/component-library@npm:^5.86.0":
+  version: 5.86.0
+  resolution: "@visitscotland/component-library@npm:5.86.0"
   dependencies:
     "@floating-ui/dom": "npm:^1.7.6"
     "@googlemaps/js-api-loader": "npm:^2.0.1"
@@ -3510,7 +3510,7 @@ __metadata:
   dependenciesMeta:
     husky:
       built: true
-  checksum: 10c0/c5b2847c5ee14ae83587260ba10289cb4e94b7ede17f09f1863c7943e6a422a0644eb019ccde01808e910e2a10a8f5995db62dfd05f4984b23356f65c529d363
+  checksum: 10c0/33ee115ab439e3e90eb1a6003e1333cd144eb2af4b17fbac1380cc24c6638bf367f1f8bcd49c8141831be1189e73a38e4f4e799a7acbd8cc94c3c8343567887a
   languageName: node
   linkType: hard
 
@@ -10236,7 +10236,7 @@ __metadata:
     "@playwright/test": "npm:^1.65.1"
     "@types/google.maps": "npm:^3.66.10"
     "@types/node": "npm:^26.6.6"
-    "@visitscotland/component-library": "npm:5.85.0"
+    "@visitscotland/component-library": "npm:^5.86.0"
     axios: "npm:^1.21.1"
     chromatic: "npm:^18.14.6"
     commitizen: "npm:^4.3.2"

@@ -175,17 +175,19 @@
                 :zoom="6.5"
                 map-id="b55b94a250e703072014702e"
                 :map-bounds="{
-                    north: 61.3,
-                    south: 54.6,
+                    north: 63,
+                    south: 53.5,
                     west: -8.7,
                     east: 2,
                 }"
                 :google-maps-options="{
                     clickableIcons: false,
+                    isFractionalZoomEnabled: true,
                     renderingTypeVector: true,
                 }"
                 :language-code="`${configStore.locale}`"
                 :ui-labels="uiLabels"
+                :is-fullscreen-enabled="!isMobile"
             >
                 <template #vs-google-map-marker>
                     <VsGoogleMapMarker
@@ -260,6 +262,7 @@ const uiLabels = {
 };
 
 const isSidebarVisible = ref<boolean>(true);
+const isMobile = ref<boolean>(false);
 
 const isMapUnavailable = ref<boolean>(false);
 
@@ -354,6 +357,8 @@ watch([selectedCategory, selectedFeature, hoveredRegionId], () => {
 // Draw the region polygons using the map's data layer once the map is ready.
 // https://developers.google.com/maps/documentation/javascript/datalayer
 onMounted(async() => {
+    isMobile.value = window.innerWidth < 768;
+
     // https://developers.google.com/maps/documentation/javascript/events#auth-errors
     (window as any).gm_authFailure = () => {
         isMapUnavailable.value = checkFlag('use-google-map');
