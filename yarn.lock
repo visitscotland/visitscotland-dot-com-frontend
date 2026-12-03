@@ -3305,9 +3305,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@visitscotland/component-library@npm:^5.86.0":
-  version: 5.86.0
-  resolution: "@visitscotland/component-library@npm:5.86.0"
+"@visitscotland/component-library@npm:^5.87.2":
+  version: 5.87.2
+  resolution: "@visitscotland/component-library@npm:5.87.2"
   dependencies:
     "@floating-ui/dom": "npm:^1.7.6"
     "@googlemaps/js-api-loader": "npm:^2.0.1"
@@ -3315,7 +3315,7 @@ __metadata:
     "@vuelidate/core": "npm:^2.0.2"
     "@vuelidate/validators": "npm:^2.0.2"
     axios: "npm:^1.4.0"
-    bootstrap-vue-next: "npm:^1.2.3"
+    bootstrap-vue-next: "npm:^1.2.5"
     glob: "npm:^12.0.0"
     lodash: "npm:^4.17.21"
     mapbox-gl: "npm:^1.11.1"
@@ -3335,7 +3335,7 @@ __metadata:
   dependenciesMeta:
     husky:
       built: true
-  checksum: 10c0/33ee115ab439e3e90eb1a6003e1333cd144eb2af4b17fbac1380cc24c6638bf367f1f8bcd49c8141831be1189e73a38e4f4e799a7acbd8cc94c3c8343567887a
+  checksum: 10c0/ca34ff880ad2458e8632878eecf9524b65bd2f01820ecf9bc79cd3c0a80b6d876b9704d0672a2eab41ec1064f97684e4fc4afa561d4545d0aeae6ebb2ae852d7
   languageName: node
   linkType: hard
 
@@ -3650,6 +3650,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@vueuse/core@npm:14.4.0":
+  version: 14.4.0
+  resolution: "@vueuse/core@npm:14.4.0"
+  dependencies:
+    "@types/web-bluetooth": "npm:^0.0.21"
+    "@vueuse/metadata": "npm:14.4.0"
+    "@vueuse/shared": "npm:14.4.0"
+  peerDependencies:
+    vue: ^3.5.0
+  checksum: 10c0/3f1b61d0669ea118db9b22d8f71748d6b72a3d7a84e1e08343b02568097a43c32aa0cd65912df95cd923156e2b93adccd40b0f1f54fb34a24315ba5814ef3055
+  languageName: node
+  linkType: hard
+
 "@vueuse/core@npm:^14.1.0":
   version: 14.3.0
   resolution: "@vueuse/core@npm:14.3.0"
@@ -3676,6 +3689,55 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@vueuse/integrations@npm:^14.4.0":
+  version: 14.4.0
+  resolution: "@vueuse/integrations@npm:14.4.0"
+  dependencies:
+    "@vueuse/core": "npm:14.4.0"
+    "@vueuse/shared": "npm:14.4.0"
+  peerDependencies:
+    async-validator: ^4
+    axios: ^1
+    change-case: ^5
+    drauu: ^0.4
+    focus-trap: ^7 || ^8
+    fuse.js: ^7
+    idb-keyval: ^6
+    jwt-decode: ^4
+    nprogress: ^0.2
+    qrcode: ^1.5
+    sortablejs: ^1
+    universal-cookie: ^7 || ^8
+    vue: ^3.5.0
+  peerDependenciesMeta:
+    async-validator:
+      optional: true
+    axios:
+      optional: true
+    change-case:
+      optional: true
+    drauu:
+      optional: true
+    focus-trap:
+      optional: true
+    fuse.js:
+      optional: true
+    idb-keyval:
+      optional: true
+    jwt-decode:
+      optional: true
+    nprogress:
+      optional: true
+    qrcode:
+      optional: true
+    sortablejs:
+      optional: true
+    universal-cookie:
+      optional: true
+  checksum: 10c0/8b0b2a6cca4338c42ce57875d49167dc9fe51a9bdbb619fa4212f9ce7f496a16a226a84a7af762ce7bb2aa6be9014f950ee5d09259005306b23c638b881173cd
+  languageName: node
+  linkType: hard
+
 "@vueuse/metadata@npm:14.2.1":
   version: 14.2.1
   resolution: "@vueuse/metadata@npm:14.2.1"
@@ -3687,6 +3749,13 @@ __metadata:
   version: 14.3.0
   resolution: "@vueuse/metadata@npm:14.3.0"
   checksum: 10c0/2b2c34057ecd0116ad80ba96170491575f4e5f5ee4d94b48dddc68ed156f4167cbbc9716107913b931ab1466591dd0f5962fdfb99bd455449a2e2af304a58936
+  languageName: node
+  linkType: hard
+
+"@vueuse/metadata@npm:14.4.0":
+  version: 14.4.0
+  resolution: "@vueuse/metadata@npm:14.4.0"
+  checksum: 10c0/f68e8213c9744be5d5b90554854db9a0707a07c343229484edf76e9877ed8f2dd0c323486fea001ab771df4d1d805d2ab1f079155219aae28bb593d7605acc7a
   languageName: node
   linkType: hard
 
@@ -3708,7 +3777,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vueuse/shared@npm:^14.1.0":
+"@vueuse/shared@npm:14.4.0, @vueuse/shared@npm:^14.1.0":
   version: 14.4.0
   resolution: "@vueuse/shared@npm:14.4.0"
   peerDependencies:
@@ -4251,40 +4320,27 @@ __metadata:
   languageName: node
   linkType: hard
 
-"bootstrap-vue-next@npm:^1.2.3":
-  version: 1.2.4
-  resolution: "bootstrap-vue-next@npm:1.2.4"
+"bootstrap-vue-next@npm:^1.2.5":
+  version: 1.3.0
+  resolution: "bootstrap-vue-next@npm:1.3.0"
   dependencies:
     "@floating-ui/core": "npm:^1.8.0"
     "@floating-ui/vue": "npm:^2.0.1"
     "@vueuse/core": "npm:~14.2.1"
+    "@vueuse/integrations": "npm:^14.4.0"
+    focus-trap: "npm:^8.2.2"
     reka-ui: "npm:^2.10.3"
   peerDependencies:
-    "@floating-ui/vue": "*"
     "@internationalized/date": "*"
-    "@vueuse/core": "*"
-    "@vueuse/integrations": "*"
     bootstrap: ^5.3.0
-    focus-trap: "*"
-    reka-ui: "*"
     vue: ^3.5.13
     vue-router: "*"
   peerDependenciesMeta:
-    "@floating-ui/vue":
-      optional: true
     "@internationalized/date":
-      optional: true
-    "@vueuse/core":
-      optional: true
-    "@vueuse/integrations":
-      optional: true
-    focus-trap:
-      optional: true
-    reka-ui:
       optional: true
     vue-router:
       optional: true
-  checksum: 10c0/0cda9e091a795ca44734ecc54a66aa2b38823256cd6855f8331a97abb5de1dfef4b20dea54a87e588543b7d4f87846534740d37bea2637f8cf237d78cf4efebf
+  checksum: 10c0/f34375c561bb6afb8c77324b481e23612b9d2f97a8d5896196835509d22d36303d1df6637afb39f2fb26960e1bfcbbcd8a109ff901577ccb0b6c4695cc990dac
   languageName: node
   linkType: hard
 
@@ -6879,6 +6935,15 @@ __metadata:
   version: 0.1.2
   resolution: "fnv1a-64@npm:0.1.2"
   checksum: 10c0/79ee9c602499690db515cca271e3ac170fcaac9179f420ef15fd8a0e9f12fcae8a16284391b9021d92d7311344e4125dda599dae2251c581ea63d56b8e3d3fac
+  languageName: node
+  linkType: hard
+
+"focus-trap@npm:^8.2.2":
+  version: 8.2.6
+  resolution: "focus-trap@npm:8.2.6"
+  dependencies:
+    tabbable: "npm:^6.5.2"
+  checksum: 10c0/489540a477fcee27ef8f8c4fcb70903bcd5a2a35591a490385288d1be801312b6d366ee06577f76c6021c516ba08362de91a54ff875b4b21ba994db27def6aac
   languageName: node
   linkType: hard
 
@@ -9716,7 +9781,7 @@ __metadata:
     "@playwright/test": "npm:^1.65.1"
     "@types/google.maps": "npm:^3.67.0"
     "@types/node": "npm:^26.6.10"
-    "@visitscotland/component-library": "npm:^5.86.0"
+    "@visitscotland/component-library": "npm:^5.87.2"
     axios: "npm:^1.21.1"
     chromatic: "npm:^18.15.3"
     commitizen: "npm:^4.3.2"
@@ -12086,6 +12151,13 @@ __metadata:
   version: 14.0.1
   resolution: "swiper@npm:14.0.1"
   checksum: 10c0/3d4f2cdeef9fec9ee3ad2b2dafc883f168a0d5c0909ebb269ef405043162645e94548b81bb6aea5208e632af0cbf09f9d4483956c4a6dd2374f4a89ae074c6ac
+  languageName: node
+  linkType: hard
+
+"tabbable@npm:^6.5.2":
+  version: 6.5.2
+  resolution: "tabbable@npm:6.5.2"
+  checksum: 10c0/d0b210c93a0a61ff9a0fd448d537f7a69c5fabbddb90b7c8dfbf10c279147c8f7ae64e741fb8d7a0ba73fdf99496f34735c213092a2828a552cc359876b0ada4
   languageName: node
   linkType: hard
 
