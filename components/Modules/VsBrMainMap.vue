@@ -174,7 +174,7 @@ import useGoogleMap from '~/composables/mainMap/useGoogleMap.ts';
 import useMapSearch from '~/composables/mainMap/useMapSearch.ts';
 import useMapMarkers from '~/composables/mainMap/useMapMarkers.ts';
 import useVerifyCookies from '~/composables/useVerifyCookies.ts';
-import checkFlag from '~/composables/checkFlags.ts';
+// import checkFlag from '~/composables/checkFlags.ts';
 import cookieValues from '~/utls/required-cookies-data.ts';
 import VsBrMainMapSidebar from './VsBrMainMapSidebar.vue';
 
