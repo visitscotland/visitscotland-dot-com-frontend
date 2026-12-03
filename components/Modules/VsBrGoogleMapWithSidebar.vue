@@ -184,7 +184,7 @@
                 }"
                 :language-code="`${configStore.locale}`"
                 :ui-labels="uiLabels"
-                :is-fullscreen-enabled="!isMobile"
+                :is-fullscreen-enabled="false"
             >
                 <template #vs-google-map-marker>
                     <VsGoogleMapMarker
