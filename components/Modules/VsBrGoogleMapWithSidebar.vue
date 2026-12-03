@@ -391,16 +391,6 @@ function frameScotland() {
     map.fitBounds(SCOTLAND_VIEW_BOUNDS, padding);
 }
 
-let resizeTimeout: ReturnType<typeof setTimeout> | undefined;
-
-function handleResize() {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(() => {
-        isMobile.value = window.innerWidth < 768;
-        if (!selectedFeature.value) frameScotland();
-    }, 200);
-}
-
 // Restyle the regions whenever the category, selection or hover changes.
 watch([selectedCategory, selectedFeature, hoveredRegionId], () => {
     map?.data.setStyle(regionStyle);
@@ -434,7 +424,6 @@ onMounted(async() => {
     // loaded, wait for the same so our framing isn't overwritten.
     await google.maps.importLibrary('marker');
     frameScotland();
-    window.addEventListener('resize', handleResize);
 
     // Shade non Scottish countries similar to the MainMap
     const layers = [
@@ -510,10 +499,7 @@ onMounted(async() => {
 });
 
 onBeforeUnmount(() => {
-    delete (window as any).gm_authFailure;
-    window.removeEventListener('resize', handleResize);
-    clearTimeout(resizeTimeout);
-});
+    delete (window as any).gm_authFailure;});
 
 const titleLabel = computed(() => {
     if (selectedCategory.value) {
