@@ -43,6 +43,8 @@
             </div>
             <div v-else>
                 <VsVideo
+                    :cookies-loaded="cookiesLoaded"
+                    :cookies-allowed="cookiesAllowed"
                     :video-id="videoId"
                     :error-message="configStore.getLabel('essentials.global', 'third-party-error')"
                     :no-js-message="configStore.getLabel('video', 'video.no-js')"
@@ -92,6 +94,10 @@
 </template>
 
 <script lang="ts" setup>
+import useVerifyCookies from '~/composables/useVerifyCookies.ts';
+import cookieValues from '~/utls/required-cookies-data.ts';
+
+
 /* eslint no-undef: 0 */
 
 import { toRefs, inject } from 'vue';
@@ -108,6 +114,8 @@ import {
 import VsBrImageWithCaption from '~/components/Modules/VsBrImageWithCaption.vue';
 
 import useConfigStore from '~/stores/configStore.ts';
+
+const { cookiesLoaded, cookiesAllowed } = useVerifyCookies(cookieValues.youtube);
 
 const configStore = useConfigStore();
 

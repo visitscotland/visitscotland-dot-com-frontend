@@ -26,3 +26,21 @@ Configuration for the nuxt instance is all set within `nuxt.config.ts`, includin
 That app.vue file makes the connection to the resourceApi endpoint based on the current site path, gathers the response, and then starts page construction by passing the relevant information to each of the components in /components/Base which render out the site in full.
 
 By default, whenever there is a 500 error message in the page, nuxt loads a very user-unfriendly error page with full details of that error. In order to prevent that reaching our end-users we also have an error.vue page. This is called every time something goes wrong in the execution of app.vue, and displays a generic "something has gone wrong" type error message to the user, using a dummy version of the VsBrMain called VsBrErrorMain. In development this can sometimes be problematic and get in the way of debugging. If that is the case, rename error.vue to anything else and the default nuxt crash error will be restored with all of its information.
+
+## Cookie consent
+
+Cookie consent is owned by the app. The client plugin reads Civic's category consent into
+a shared Pinia snapshot and listens for Civic's GTM data-layer events. Components use
+`useVerifyCookies(cookieValues.youtube)` (or `google_maps` / `embed`) and pass
+`cookiesLoaded` and `cookiesAllowed` into the component library. Both remain false
+until client hydration completes. CMS preview bypasses consent; local development does not.
+Search and StoryStream retain their explicit `noCookiesRequired` exemption.
+
+The plugin opens Civic when the library dispatches `vs:open-cookie-preferences`.
+For local testing when Civic cannot load, these console assignments reactively bypass
+the manager and category checks; set them back to false to restore consent checks:
+
+```js
+window.bypassCookiesLoaded = true;
+window.bypassCookiesRequired = true;
+```

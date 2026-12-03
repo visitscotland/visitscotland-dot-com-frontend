@@ -2,7 +2,7 @@
 <template>
     <div class="vs-map">
         <div
-            v-show="!showError"
+            v-show="cookieCheck.cookiesAllowed.value"
             class="vs-map__container"
         >
             <VsBrMainMapSidebar
@@ -196,8 +196,7 @@ const mapMarkers = useMapMarkers(mapContext);
 provide('onFeaturedLocationClick', mapMarkers.handleFeaturedLocationClick);
 
 // Check that the required cookies have been accepted.
-const cookieCheck = useVerifyCookies();
-cookieCheck.requiredCookies.value = cookieValues.google_maps;
+const cookieCheck = useVerifyCookies(cookieValues.google_maps);
 
 const showError = computed(() =>
     cookieCheck.cookiesLoaded.value &&
@@ -231,19 +230,24 @@ function setupFeatureDestinations() {
 /*
     Load the map libraries and initialise the map.
 */
-async function initialiseMap() {
-    if (showError.value || !mapContainer.value || !cookieCheck.cookiesLoaded.value) return;
+let mapInitialising = false;
+let mapDisposed = false;
 
+async function initialiseMap() {
+    if (!cookieCheck.cookiesAllowed.value || !mapContainer.value
+        || mapInitialising || mapDisposed || mapContext.gMap.value) return;
+
+    mapInitialising = true;
     try {
         await googleMap.loadGoogleMaps();
+        // Consent can be withdrawn (or the page left) while the script is loading.
+        if (mapDisposed || !cookieCheck.cookiesAllowed.value || !mapContainer.value) return;
+        googleMap.initMap(mapContainer.value);
     } catch {
-        // Google Maps couldn't be loaded, eg network issues,
-        // a Google outage or an ad blocker.
         isMapUnavailable.value = checkFlag('use-google-map');
-        return;
+    } finally {
+        mapInitialising = false;
     }
-
-    googleMap.initMap(mapContainer.value);
 }
 
 // Watch the cookies and initialise the map when they've been accepted.
@@ -280,6 +284,7 @@ onMounted(async() => {
 });
 
 onBeforeUnmount(() => {
+    mapDisposed = true;
     delete (window as any).gm_authFailure;
 });
 </script>
