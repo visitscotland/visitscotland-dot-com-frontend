@@ -1,3 +1,4 @@
+import { useCookieConsentStore } from '~/stores/cookieConsent.ts';
 import type { Page } from '@bloomreach/spa-sdk';
 import useConfigStore from '~/stores/configStore.ts';
 import { useFavourites } from '~/stores/favouritesStore.ts';
@@ -5,9 +6,11 @@ import { useFavourites } from '~/stores/favouritesStore.ts';
 /** Apply the SDK's loaded page before any page sections render. */
 export default function useBrPageConfiguration() {
     const configStore = useConfigStore();
+    const cookieConsent = useCookieConsentStore();
     const favourites = useFavourites();
 
     return (page: Page) => {
+        cookieConsent.preview = page.isPreview();
         const models = page.getComponent('main')?.getModels() ?? {
         };
 
@@ -75,4 +78,3 @@ export default function useBrPageConfiguration() {
         });
     };
 }
-
