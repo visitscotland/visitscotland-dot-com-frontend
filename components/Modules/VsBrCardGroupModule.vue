@@ -40,6 +40,7 @@
                                 {{ link.label }}
                             </VsLink>
                         </VsHeading>
+                        <VsBrMegalinkEventDetails :event="link.event" />
                         <VsBody class="mb-150">
                             <p class="truncate-2-lines">
                                 {{ link.teaser }}
@@ -70,9 +71,11 @@ import {
 } from '@visitscotland/component-library/components';
 
 import formatLink from '~/composables/formatLink.ts';
+import getEventDetails from '~/composables/getEventDetails.ts';
 
 import useConfigStore from '~/stores/configStore.ts';
 
+import VsBrMegalinkEventDetails from './VsBrMegalinkEventDetails.vue';
 import VsBrSectionHeader from './VsBrSectionHeader.vue';
 
 const configStore = useConfigStore();
@@ -99,6 +102,7 @@ if (page && module.links) {
             link: formatLink(nextLink.link),
             label: nextLink.label,
             teaser: nextLink.teaser,
+            event: getEventDetails(nextLink),
         });
     }
 }
