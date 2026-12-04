@@ -19,7 +19,16 @@
                 v-for="(link, index) in links"
                 :key="index"
             >
-                <VsCard>
+                <VsBrEventCard
+                    v-if="link.event.isEvent"
+                    :image="link.image"
+                    :link="link.link"
+                    :label="link.label"
+                    :teaser="link.teaser"
+                    :event="link.event"
+                    :is-external="link.isExternal"
+                />
+                <VsCard v-else>
                     <template #vs-card-header>
                         <VsImg
                             :src="link.image"
@@ -40,7 +49,6 @@
                                 {{ link.label }}
                             </VsLink>
                         </VsHeading>
-                        <VsBrMegalinkEventDetails :event="link.event" />
                         <VsBody class="mb-150">
                             <p class="truncate-2-lines">
                                 {{ link.teaser }}
@@ -75,7 +83,7 @@ import getEventDetails from '~/composables/getEventDetails.ts';
 
 import useConfigStore from '~/stores/configStore.ts';
 
-import VsBrMegalinkEventDetails from './VsBrMegalinkEventDetails.vue';
+import VsBrEventCard from './VsBrEventCard.vue';
 import VsBrSectionHeader from './VsBrSectionHeader.vue';
 
 const configStore = useConfigStore();
@@ -103,6 +111,7 @@ if (page && module.links) {
             label: nextLink.label,
             teaser: nextLink.teaser,
             event: getEventDetails(nextLink),
+            isExternal: nextLink.type === 'EXTERNAL',
         });
     }
 }
