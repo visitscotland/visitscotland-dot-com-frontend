@@ -35,7 +35,7 @@
     "@nuxt/eslint-config": "^1.17.0",
     "@types/google.maps": "^3.67.0",
     "@types/node": "^26.6.11",
-    "chromatic": "^18.15.3",
+    "chromatic": "^18.15.4",
     "eslint": "^10.16.0",
     "husky": "^9.1.7",
     "nuxt": "^4.7.1",
