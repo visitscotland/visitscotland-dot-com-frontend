@@ -19,7 +19,16 @@
                 v-for="(link, index) in links"
                 :key="index"
             >
-                <VsCard>
+                <VsBrEventCard
+                    v-if="link.event.isEvent"
+                    :image="link.image"
+                    :link="link.link"
+                    :label="link.label"
+                    :teaser="link.teaser"
+                    :event="link.event"
+                    :is-external="link.isExternal"
+                />
+                <VsCard v-else>
                     <template #vs-card-header>
                         <VsImg
                             :src="link.image"
@@ -70,9 +79,11 @@ import {
 } from '@visitscotland/component-library/components';
 
 import formatLink from '~/composables/formatLink.ts';
+import getEventDetails from '~/composables/getEventDetails.ts';
 
 import useConfigStore from '~/stores/configStore.ts';
 
+import VsBrEventCard from './VsBrEventCard.vue';
 import VsBrSectionHeader from './VsBrSectionHeader.vue';
 
 const configStore = useConfigStore();
@@ -99,6 +110,8 @@ if (page && module.links) {
             link: formatLink(nextLink.link),
             label: nextLink.label,
             teaser: nextLink.teaser,
+            event: getEventDetails(nextLink),
+            isExternal: nextLink.type === 'EXTERNAL',
         });
     }
 }
