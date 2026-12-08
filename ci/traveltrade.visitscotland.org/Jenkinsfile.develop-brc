@@ -19,7 +19,7 @@ if (!env.VS_DOCKER_IMAGE_NAME) { env.VS_DOCKER_IMAGE_NAME = "vs/vs-brxm15:node24
 if (!env.VS_DOCKER_BUILDER_IMAGE_NAME) { env.VS_DOCKER_BUILDER_IMAGE_NAME = "vs/vs-brxm15-builder:node24" }
 if (!env.VS_SSR_PROXY_ON) { env.VS_SSR_PROXY_ON = "FALSE" }
 if (!env.VS_RELEASE_SNAPSHOT) { env.VS_RELEASE_SNAPSHOT = "FALSE" }
-if (!env.VS_PROXY_SERVER_FQDN) { env.VS_PROXY_SERVER_FQDN = "develop-brc.visitscotland.com" }
+if (!env.VS_PROXY_SERVER_FQDN) { env.VS_PROXY_SERVER_FQDN = "develop-brc-traveltrade.visitscotland.org" }
 if (!env.HOSTNAME) { env.HOSTNAME = env.NODE_NAME }
 if (!env.VS_BRANCH_PROPERTIES_FILE && !env.CHANGE_BRANCH) {
     env.VS_BRANCH_PROPERTIES_FILE = env.BRANCH_NAME.substring(env.BRANCH_NAME.lastIndexOf('/') + 1) + ".properties" 
@@ -30,15 +30,15 @@ echo "==/Setting default pipeline environment variables"
 
 echo "== Setting default application variables"
 if (!env.BR_CMS_ORIGIN_LOCATION) { env.BR_CMS_ORIGIN_LOCATION = "https://cms-develop-brc.visitscotland.com" }
-if (!env.BR_RESOURCE_API_ENDPOINT) { env.BR_RESOURCE_API_ENDPOINT = "https://develop-brc.visitscotland.com/resourceapi" }
-if (!env.BR_X_FORWARDED_HOST) { env.BR_X_FORWARDED_HOST = "develop-brc.visitscotland.com" }
+if (!env.BR_RESOURCE_API_ENDPOINT) { env.BR_RESOURCE_API_ENDPOINT = "https://develop-brc-traveltrade.visitscotland.org/resourceapi" }
+if (!env.BR_X_FORWARDED_HOST) { env.BR_X_FORWARDED_HOST = "develop-brc-traveltrade.visitscotland.org" }
 echo "==/Setting default application variables"
 
 echo "== Setting default container variables"
 if (!env.VS_CONTAINER_EXEC ) { env.VS_CONTAINER_EXEC = "/bin/bash -c \"node .output/server/index.mjs\"" }
 if (!env.VS_CONTAINER_PRESERVE) { env.VS_CONTAINER_PRESERVE = "FALSE" }
 if (!env.VS_CONTAINER_REMOVE_WHEN_PORT_IN_USE) { env.VS_CONTAINER_REMOVE_WHEN_PORT_IN_USE = "TRUE" }
-if (!env.VS_CONTAINER_BASE_PORT_OVERRIDE) { env.VS_CONTAINER_BASE_PORT_OVERRIDE = "3061" }
+if (!env.VS_CONTAINER_BASE_PORT_OVERRIDE) { env.VS_CONTAINER_BASE_PORT_OVERRIDE = "4001" }
 if (!env.VS_CONTAINER_MAIN_APP_PORT) { env.VS_CONTAINER_MAIN_APP_PORT = 3000 }
 echo "==/Setting default container variables"
 
