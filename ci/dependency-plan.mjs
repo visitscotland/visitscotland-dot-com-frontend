@@ -36,8 +36,10 @@ export function planGroups(input) {
                     value = parent.version;
                     caveats.add('requires-parent-update');
                 } else {
-                    blocker = 'requires-parent-upgrade';
-                    continue;
+                    // Try the prepared security fix; host validation decides whether
+                    // the range override can be published for human review.
+                    selector = `${p.name}@${path.declaredRange}`;
+                    caveats.add('parent-constraint-override');
                 }
             } else {
                 // Reuse a matching existing selector only when it cannot affect a safe/newer branch.
@@ -54,7 +56,9 @@ export function planGroups(input) {
                 field: 'resolutions',
                 name: selector,
                 value,
-                reason: `Prepared fix for ${p.name}; affected versions: ${versions.join(', ')}`,
+                reason: `Prepared fix for ${p.name}; affected versions: ${versions.join(', ')}`
+                    + (value === child.version && !semver.satisfies(child.version, path.constraint)
+                        ? `; overrides ${path.name}@${path.version} requirement ${path.constraint}` : ''),
                 compatibility: [...caveats].join('; '),
             });
         }
