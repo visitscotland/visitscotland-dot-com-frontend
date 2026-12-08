@@ -478,6 +478,54 @@ test('rejected selectors and unsupported render commands remain in persisted fai
     }); }
 });
 
+test('review hydrates the complete host report and rejects invalid publication intent before writing', () => {
+    const { root, run } = fixture();
+    try {
+        const hash = prepareHost(root, run);
+        const validation = JSON.parse(readFileSync(join(root, 'triage-results/validation.json')));
+        const publicationPath = join(root, 'triage-results/publication.json');
+        const intent = {
+            type: 'create_pull_request',
+            title: 'Dependency security and pin refresh',
+            branch: validation.branch,
+            body: 'Truncated model report',
+        };
+        for (const invalid of [{
+            ...intent,
+            branch: 'wrong',
+        }, {
+            ...intent,
+            title: 'wrong',
+        }, {
+            ...intent,
+            type: 'noop',
+        }]) {
+            const original = JSON.stringify({
+                items: [invalid],
+            });
+            writeFileSync(publicationPath, original);
+            assert.throws(() => reviewCheck(root, hash, 'create_pull_request', 'true', publicationPath));
+            assert.equal(readFileSync(publicationPath, 'utf8'), original);
+        }
+        writeFileSync(publicationPath, JSON.stringify({
+            items: [intent, intent],
+        }));
+        assert.throws(() => reviewCheck(root, hash, 'create_pull_request', 'true', publicationPath));
+        writeFileSync(publicationPath, JSON.stringify({
+            items: [intent],
+            errors: [],
+        }));
+        reviewCheck(root, hash, 'create_pull_request', 'true', publicationPath);
+        const published = JSON.parse(readFileSync(publicationPath));
+        assert.equal(published.items[0].body, readFileSync(join(root, 'triage-results/pr-body.md'), 'utf8'));
+        assert.equal(published.items[0].branch, intent.branch);
+        assert.deepEqual(published.errors, []);
+    } finally { rmSync(root, {
+        recursive: true,
+        force: true,
+    }); }
+});
+
 test('compiled publication skips AI detection and requires the host body; no-op claims must match host evidence', () => {
     const source = YAML.parse(readFileSync(new URL('../.github/workflows/dependency-maintenance-agent.md', import.meta.url), 'utf8').split('---')[1]);
     const compiled = YAML.parse(readFileSync(new URL('../.github/workflows/dependency-maintenance-agent.lock.yml', import.meta.url), 'utf8'));
@@ -488,6 +536,12 @@ test('compiled publication skips AI detection and requires the host body; no-op 
     assert.ok(!compiled.jobs.safe_outputs.needs.includes('detection'));
     assert.match(compiled.jobs.safe_outputs.if, /has_patch == 'true'/);
     assert.match(compiled.jobs.safe_outputs.if, /needs.agent.result == 'success'/);
+    const hydration = compiled.jobs.agent.steps.find((step) => step.name === 'Verify immutable reviewed result and publication intent');
+    assert.match(hydration.run, /node ci\/dependency-host.mjs review-check/);
+    const hydrationIndex = compiled.jobs.agent.steps.indexOf(hydration);
+    for (const name of ['Upload agent output fallback artifact', 'Upload agent artifacts']) {
+        assert.ok(compiled.jobs.agent.steps.findIndex((step) => step.name === name) > hydrationIndex);
+    }
     const script = source.jobs.safe_outputs['pre-steps'].at(-1).with.script;
     const core = {
         info() {},
