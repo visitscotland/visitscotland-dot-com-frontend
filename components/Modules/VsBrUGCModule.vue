@@ -7,6 +7,8 @@
             />
 
             <VsEmbedWrapper
+                :cookies-loaded="cookiesLoaded"
+                :cookies-allowed="cookiesAllowed"
                 :no-cookies-required="true"
                 :no-cookie-text="configStore.getLabel('ugc', 'ugc.no-cookies-message')"
                 :error-text="configStore.getLabel('essentials.global', 'third-party-error')"
@@ -27,11 +29,17 @@
 </template>
 
 <script lang="ts" setup>
+import useVerifyCookies from '~/composables/useVerifyCookies.ts';
+import cookieValues from '~/utls/required-cookies-data.ts';
+
 import { VsEmbedWrapper } from '@visitscotland/component-library/components';
 
 import VsBrSectionHeader from './VsBrSectionHeader.vue';
 
 import useConfigStore from '~/stores/configStore.ts';
+
+const { cookiesLoaded, cookiesAllowed } = useVerifyCookies(cookieValues.embed);
+
 
 const configStore = useConfigStore();
 
