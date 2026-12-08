@@ -92,8 +92,7 @@
                             color="tertiary"
                             no-margins
                         >
-                            <!-- TODO: the "Various venues:" prefix should come from the backend, so it can be translated. -->
-                            Various venues: {{ event.location }}
+                            {{ event.location }}
                         </VsDetail>
                     </div>
 
