@@ -1,0 +1,79 @@
+name: Core Web Vitals Check
+permissions:
+  contents: read
+on:
+  workflow_run:
+    workflows: ["Deploy"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "https://www.visitscotland.com"
+        required: true
+
+env:
+  # Default URL:override with workflow_dispatch input
+  TARGET_URL: ${{ github.event.inputs.url || 'https://www.visitscotland.com' }}
+  # Thresholds (Google "good" values)
+  LCP_THRESHOLD: 2500    # milliseconds
+  CLS_THRESHOLD: 0.1
+  INP_THRESHOLD: 200     # milliseconds
+
+jobs:
+  check-vitals:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' || github.event_name == 'workflow_dispatch' }}
+    steps:
+      - name: Run PageSpeed Insights
+        id: psi
+        run: |
+          RESPONSE=$(curl -s "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${TARGET_URL}&strategy=mobile")
+          # RESPONSE=$(curl -s "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${TARGET_URL}&strategy=mobile&key=${{ secrets.PAGESPEED_API_KEY }}")
+          # Extract lab metrics
+          LCP=$(echo "$RESPONSE" | jq '.lighthouseResult.audits["largest-contentful-paint"].numericValue')
+          CLS=$(echo "$RESPONSE" | jq '.lighthouseResult.audits["cumulative-layout-shift"].numericValue')
+          INP=$(echo "$RESPONSE" | jq '.lighthouseResult.audits["interaction-to-next-paint"].numericValue // 0')
+          PERF_SCORE=$(echo "$RESPONSE" | jq '.lighthouseResult.categories.performance.score')
+
+          echo "lcp=$LCP" >> $GITHUB_OUTPUT
+          echo "cls=$CLS" >> $GITHUB_OUTPUT
+          echo "inp=$INP" >> $GITHUB_OUTPUT
+          echo "score=$PERF_SCORE" >> $GITHUB_OUTPUT
+
+          echo "## Core Web Vitals Results" >> $GITHUB_STEP_SUMMARY
+          echo "| Metric | Value | Threshold | Status |" >> $GITHUB_STEP_SUMMARY
+          echo "|--------|-------|-----------|--------|" >> $GITHUB_STEP_SUMMARY
+          echo "| LCP | ${LCP}ms | ${LCP_THRESHOLD}ms | $([ $(echo "$LCP < $LCP_THRESHOLD" | bc -l) -eq 1 ] && echo 'Pass' || echo 'FAIL') |" >> $GITHUB_STEP_SUMMARY
+          echo "| CLS | $CLS | $CLS_THRESHOLD | $([ $(echo "$CLS < $CLS_THRESHOLD" | bc -l) -eq 1 ] && echo 'Pass' || echo 'FAIL') |" >> $GITHUB_STEP_SUMMARY
+          echo "| INP | ${INP}ms | ${INP_THRESHOLD}ms | $([ $(echo "$INP < $INP_THRESHOLD" | bc -l) -eq 1 ] && echo 'Pass' || echo 'FAIL') |" >> $GITHUB_STEP_SUMMARY
+          echo "| Performance Score | $PERF_SCORE |:|:|" >> $GITHUB_STEP_SUMMARY
+
+      - name: Check thresholds
+        run: |
+          LCP=${{ steps.psi.outputs.lcp }}
+          CLS=${{ steps.psi.outputs.cls }}
+          INP=${{ steps.psi.outputs.inp }}
+
+          FAILED=0
+
+          if [ $(echo "$LCP > $LCP_THRESHOLD" | bc -l) -eq 1 ]; then
+            echo "::error::LCP is ${LCP}ms (threshold: ${LCP_THRESHOLD}ms)"
+            FAILED=1
+          fi
+
+          if [ $(echo "$CLS > $CLS_THRESHOLD" | bc -l) -eq 1 ]; then
+            echo "::error::CLS is $CLS (threshold: $CLS_THRESHOLD)"
+            FAILED=1
+          fi
+
+          if [ $(echo "$INP > $INP_THRESHOLD" | bc -l) -eq 1 ]; then
+            echo "::error::INP is ${INP}ms (threshold: ${INP_THRESHOLD}ms)"
+            FAILED=1
+          fi
+
+          if [ $FAILED -eq 1 ]; then
+            echo "::error::Core Web Vitals check failed. Fix the issues above before merging."
+            exit 1
+          fi
+
+          echo "All Core Web Vitals within thresholds."
