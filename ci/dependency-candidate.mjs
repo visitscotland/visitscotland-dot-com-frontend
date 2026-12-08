@@ -38,9 +38,14 @@ export function candidateManifest(input, proposal, current) {
                 && candidate.applicableFromVersions.every((v) => semver.gte(edit.value, v)), 'No downgrade candidates');
                 if (edit.field === 'resolutions') {
                     const paths = matchingPaths(edit.name, input.paths || []);
-                    assert.ok(paths?.length && paths.every((p) => p.pathVerified && semver.validRange(p.constraint)
-                        && semver.satisfies(edit.value, p.constraint)), 'Resolution target must satisfy every matched parent constraint');
                     const affected = input.triage.packages.find((p) => p.name === target)?.affectedVersions || [];
+                    const securityOverride = edit.compatibility?.split('; ').includes('parent-constraint-override')
+                        && paths?.length && paths.every((p) => p.effectiveVersions.length
+                            && p.effectiveVersions.every((v) => affected.includes(v)
+                                && candidate.applicableFromVersions.includes(v)));
+                    assert.ok(paths?.length && paths.every((p) => p.pathVerified && semver.validRange(p.constraint)
+                        && (semver.satisfies(edit.value, p.constraint) || securityOverride)),
+                    'Resolution target must satisfy every matched parent constraint or disclose a prepared affected-path security override');
                     assert.ok(!affected.length || paths?.some((p) => p.effectiveVersions.some((v) => affected.includes(v))),
                         'Selector only targets already-safe copies; target the affected branch or update its parent');
                     assert.ok(paths && paths.every((p) => p.effectiveVersions.every((v) =>
