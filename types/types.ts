@@ -96,4 +96,17 @@ export type BrxmFeature = {
 export type MapSidebarFilter = {
     id: string,
     label: string,
-} 
+}
+
+export type MegalinkEventFields = {
+    tag?: string | null;
+    location?: string | null;
+    dates?: string | null;
+};
+
+export type MegalinkEventDetails = {
+    isEvent: boolean;
+    tag: string;
+    location: string;
+    dates: string;
+};
