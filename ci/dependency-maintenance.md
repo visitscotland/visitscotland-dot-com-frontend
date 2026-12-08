@@ -53,7 +53,11 @@ budget remains unchanged; deterministic host work consumes no inference calls.
 After review, host steps reject protected-source edits, restore collector evidence,
 verify the complete plan hash and require the correct output type. Successful no-op
 messages must exactly match the host's unresolved-finding summary. PR publication
-requires the exact host report (allowing standard runtime sanitization).
+requires the exact host report (allowing standard runtime sanitization). After
+verifying the immutable review snapshot, the host replaces the PR intent's body
+with the complete validated report before uploading publication artifacts. The
+model supplies only a short body placeholder, title and branch; it does not
+transport the report text. Publication still independently checks the exact body.
 
 AI threat detection is disabled. A successful host-validated and reviewed patch
 proceeds directly to the exact publication checks and PR creation. The existing
