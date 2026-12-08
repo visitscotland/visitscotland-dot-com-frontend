@@ -243,7 +243,7 @@ import { FULL_SHADED_PLACES, SHADED_AREA_STYLE } from '~/main-map-constants.ts';
 
 import useConfigStore from '~/stores/configStore.ts';
 import formatLink from '~/composables/formatLink.ts';
-import checkFlag from '~/composables/checkFlags.ts';
+// import checkFlag from '~/composables/checkFlags.ts';
 import VsBrMapUnavailable from './VsBrMapUnavailable.vue';
 import type { BrxmFeature, MapSidebarFilter } from '~/types/types';
 
