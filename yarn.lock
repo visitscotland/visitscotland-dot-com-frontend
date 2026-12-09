@@ -3289,9 +3289,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@visitscotland/component-library@npm:^5.87.2":
-  version: 5.87.2
-  resolution: "@visitscotland/component-library@npm:5.87.2"
+"@visitscotland/component-library@npm:^5.88.0":
+  version: 5.88.0
+  resolution: "@visitscotland/component-library@npm:5.88.0"
   dependencies:
     "@floating-ui/dom": "npm:^1.7.6"
     "@googlemaps/js-api-loader": "npm:^2.0.1"
@@ -3319,7 +3319,7 @@ __metadata:
   dependenciesMeta:
     husky:
       built: true
-  checksum: 10c0/ca34ff880ad2458e8632878eecf9524b65bd2f01820ecf9bc79cd3c0a80b6d876b9704d0672a2eab41ec1064f97684e4fc4afa561d4545d0aeae6ebb2ae852d7
+  checksum: 10c0/346b6b15b5da16650d196d4bb0bac5f2454c25e09934cd774f17459ef51b576a212ad06269f75808f20749f72f85430f488cc2b8b10910614ee4c2647bf0215d
   languageName: node
   linkType: hard
 
@@ -4707,9 +4707,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"chromatic@npm:^18.15.4":
-  version: 18.15.4
-  resolution: "chromatic@npm:18.15.4"
+"chromatic@npm:^18.15.5":
+  version: 18.15.5
+  resolution: "chromatic@npm:18.15.5"
   dependencies:
     semver: "npm:^7.3.5"
   peerDependencies:
@@ -4732,7 +4732,7 @@ __metadata:
     chroma: dist/bin.cjs
     chromatic: dist/bin.cjs
     chromatic-cli: dist/bin.cjs
-  checksum: 10c0/297be6d184a2be295df2eaa5dad11e88db78a4ee6294c404560a16b42ea606e33503a7cdca8e2f7c394a616e5e514967c19791840e3c3fa5b4c578b1c8eb403f
+  checksum: 10c0/a5b2b6d301bccb835d75429b44fdd0269f461c7513380aa03cb7656645c258b04a069a89177426d9e4daebc43e672d9b38cadb6804e4db5ba1a11f6b03065df7
   languageName: node
   linkType: hard
 
@@ -9702,9 +9702,9 @@ __metadata:
     "@playwright/test": "npm:^1.65.1"
     "@types/google.maps": "npm:^3.67.0"
     "@types/node": "npm:^26.6.11"
-    "@visitscotland/component-library": "npm:^5.87.2"
+    "@visitscotland/component-library": "npm:^5.88.0"
     axios: "npm:^1.21.1"
-    chromatic: "npm:^18.15.4"
+    chromatic: "npm:^18.15.5"
     commitizen: "npm:^4.3.2"
     cz-conventional-changelog: "npm:^3.3.0"
     eslint: "npm:^10.16.0"
