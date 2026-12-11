@@ -51,7 +51,7 @@
     "@playwright/test": "^1.65.2",
     "@visitscotland/component-library": "^5.88.0",
     "axios": "^1.22.0",
-    "commitizen": "^4.3.2",
+    "commitizen": "^5.0.2",
     "cz-conventional-changelog": "^3.3.0",
     "html-entities": "^2.6.0",
     "lint-staged": "^17.6.3",
