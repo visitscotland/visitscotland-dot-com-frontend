@@ -2879,10 +2879,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/google.maps@npm:^3.67.0":
-  version: 3.67.0
-  resolution: "@types/google.maps@npm:3.67.0"
-  checksum: 10c0/27cf7b250ce665bb670bdfdda2b4efbe78756350aaf79ae19a875283cd64b942300acc156034665de82ce28e1d0c474521bfd2cbbd68615797ce8fc1d3eacfa5
+"@types/google.maps@npm:^3.67.1":
+  version: 3.67.1
+  resolution: "@types/google.maps@npm:3.67.1"
+  checksum: 10c0/3624cf0f67fe377297d050576228d89ad100e4f999c11cb57b706edd205d020495168658c167eff1a391c0b61d87ab4e999ac8b4e36f4574bba487756610fb3a
   languageName: node
   linkType: hard
 
@@ -9729,7 +9729,7 @@ __metadata:
     "@nuxt/eslint-config": "npm:^1.17.0"
     "@pinia/nuxt": "npm:^1.0.3"
     "@playwright/test": "npm:^1.65.2"
-    "@types/google.maps": "npm:^3.67.0"
+    "@types/google.maps": "npm:^3.67.1"
     "@types/node": "npm:^26.6.11"
     "@visitscotland/component-library": "npm:^5.92.0"
     axios: "npm:^1.22.0"
