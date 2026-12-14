@@ -14,6 +14,7 @@ import useViewportController from './useViewportController.ts';
 import {
     DEFAULT_CENTER,
     DEFAULT_ZOOM,
+    LARGE_ISLAND_PLACE_IDS,
     NUMBER_OF_RESULTS,
     SCOTLAND_BOUNDS,
 } from '~/main-map-constants.ts';
@@ -285,19 +286,22 @@ export default function useMapSearch(context: MapContext) {
             sw,
         );
 
-        // Set search distance to 50km for region and "Shetland", "Orkney" and
-        // "Outer Hebrides" islands searches and 25km for all other searches.
+        // Set search distance to 50km for regions (except Fife) and the larger
+        // island groups, and 25km for all other searches.
         let cappedDistance = 25000;
 
+        const selectedPlaceId = mapCategoryStore.featuredDestinations?.find(
+            (place: FeaturedDestination) =>
+                place.properties.title === mapCategoryStore.selectedDestination,
+        )?.properties.placeId;
+
+        // Fife doesn't have a place ID, so check the title. Use `includes` as
+        // some translations add an article, e.g. "Le Fife" in French.
+        const isFife = mapCategoryStore.selectedDestination?.includes('Fife');
+
         if (
-            (mapCategoryStore.selectedDestinationType === 'regions' &&
-                mapCategoryStore.selectedDestination !== 'Fife') ||
-            (mapCategoryStore.selectedDestinationType === 'islands' &&
-                mapCategoryStore.selectedDestination === 'Shetland') ||
-            (mapCategoryStore.selectedDestinationType === 'islands' &&
-                mapCategoryStore.selectedDestination === 'Orkney') ||
-            (mapCategoryStore.selectedDestinationType === 'islands' &&
-                mapCategoryStore.selectedDestination === 'Outer Hebrides')
+            (mapCategoryStore.selectedDestinationType === 'regions' && !isFife) ||
+            LARGE_ISLAND_PLACE_IDS.includes(selectedPlaceId)
         ) {
             cappedDistance = 50000;
         }

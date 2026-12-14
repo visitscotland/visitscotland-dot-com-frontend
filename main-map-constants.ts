@@ -57,6 +57,14 @@ export const MAP_RESTRICTION_BOUNDS = {
     east: 7.3,
 };
 
+// Google place IDs of the island groups that need a larger search radius.
+// IDs are used because the destination titles are translated.
+export const LARGE_ISLAND_PLACE_IDS = [
+    'ChIJZWkCw-twjUgRWd7FND7XoSI', // Outer Hebrides
+    'ChIJHxJB75Ofm0gRULBCBhpoDAM', // Orkney
+    'ChIJz8MDaGgUnEgRf1XLFSWaY9M', // Shetland
+];
+
 export const DEFAULT_ZOOM = 6;
 export const MAX_ZOOM = 17;
 export const CATEGORY_VISIBLE_ZOOM = 11;
