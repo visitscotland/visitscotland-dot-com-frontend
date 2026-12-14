@@ -47,6 +47,16 @@ export const SCOTLAND_BOUNDS = {
     east: 2.0,
 };
 
+// How far the user can pan. This is wider than `SCOTLAND_BOUNDS` because Google
+// keeps the whole viewport inside the restriction. With a tight restriction the
+// map can't centre on places near the edge, such as the Outer Hebrides, on wide
+// screens. East and west are extended equally to keep the default view centred.
+export const MAP_RESTRICTION_BOUNDS = {
+    ...SCOTLAND_BOUNDS,
+    west: -14.0,
+    east: 7.3,
+};
+
 export const DEFAULT_ZOOM = 6;
 export const MAX_ZOOM = 17;
 export const CATEGORY_VISIBLE_ZOOM = 11;

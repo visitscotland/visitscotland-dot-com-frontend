@@ -12,6 +12,7 @@ import useViewportController from './useViewportController.ts';
 import {
     CATEGORY_VISIBLE_ZOOM,
     FULL_SHADED_PLACES,
+    MAP_RESTRICTION_BOUNDS,
     SEARCH_AREA_MIN_ZOOM,
     SCOTLAND_BOUNDS,
     SHADED_AREA_STYLE,
@@ -224,7 +225,7 @@ export default function useGoogleMap(context: MapContext) {
             isFractionalZoomEnabled: true,
             mapId: 'b55b94a250e70307420a5743',
             restriction: {
-                latLngBounds: SCOTLAND_BOUNDS,
+                latLngBounds: MAP_RESTRICTION_BOUNDS,
             },
             zoomControl: true,
             fullscreenControl: false,

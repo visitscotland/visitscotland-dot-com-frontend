@@ -285,8 +285,8 @@ export default function useMapSearch(context: MapContext) {
             sw,
         );
 
-        // Set search distance to 50km for region and "Shetland" and "Orkney" islands
-        // searches and 25km for all other searches.
+        // Set search distance to 50km for region and "Shetland", "Orkney" and
+        // "Outer Hebrides" islands searches and 25km for all other searches.
         let cappedDistance = 25000;
 
         if (
@@ -295,7 +295,9 @@ export default function useMapSearch(context: MapContext) {
             (mapCategoryStore.selectedDestinationType === 'islands' &&
                 mapCategoryStore.selectedDestination === 'Shetland') ||
             (mapCategoryStore.selectedDestinationType === 'islands' &&
-                mapCategoryStore.selectedDestination === 'Orkney')
+                mapCategoryStore.selectedDestination === 'Orkney') ||
+            (mapCategoryStore.selectedDestinationType === 'islands' &&
+                mapCategoryStore.selectedDestination === 'Outer Hebrides')
         ) {
             cappedDistance = 50000;
         }
