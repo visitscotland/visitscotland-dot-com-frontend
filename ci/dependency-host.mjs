@@ -4,6 +4,7 @@ import {
     existsSync, readFileSync, writeFileSync, appendFileSync, mkdirSync,
 } from 'node:fs';
 import { resolve } from 'node:path';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { fingerprint } from './prepare-dependency-maintenance.mjs';
 import { planGroups, proposalFor } from './dependency-plan.mjs';
@@ -17,7 +18,7 @@ export function snapshot(root) {
     return fingerprint(Object.fromEntries(files.map((p) => [p, existsSync(resolve(root, p)) ? readFileSync(resolve(root, p), 'utf8') : null])));
 }
 
-export function reviewCheck(root, expectedHash, outputTypes, hasPatch) {
+export function reviewCheck(root, expectedHash, outputTypes, hasPatch, publicationPath) {
     assert.match(expectedHash, /^[a-f0-9]{64}$/);
     assert.equal(snapshot(root), expectedHash, 'Reviewer changed the host-prepared plan, files or execution evidence');
     const validation = read(resolve(root, 'triage-results/validation.json'));
@@ -32,6 +33,18 @@ export function reviewCheck(root, expectedHash, outputTypes, hasPatch) {
     const expected = validation.changed.length ? 'create_pull_request' : 'noop';
     if (hasPatch !== undefined) assert.equal(hasPatch, String(validation.changed.length > 0), 'Safe-output patch transport is missing or unexpected');
     assert.deepEqual(types, [expected], `Reviewed result requires exactly ${expected}; incomplete or misleading outputs cannot complete`);
+    if (validation.changed.length && publicationPath) {
+        const output = read(publicationPath);
+        assert.equal(output.items.length, 1);
+        const [intent] = output.items;
+        assert.equal(intent.type, expected);
+        assert.equal(intent.title, 'Dependency security and pin refresh');
+        assert.equal(intent.branch, validation.branch);
+        // The model supplies publication intent, never the authoritative report.
+        // Hydrate after snapshot verification and before both output artifacts upload.
+        intent.body = readFileSync(resolve(root, 'triage-results/pr-body.md'), 'utf8');
+        writeFileSync(publicationPath, JSON.stringify(output));
+    }
     validation.reviewAccepted = true;
     writeFileSync(resolve(root, 'triage-results/validation.json'), JSON.stringify(validation, null, 2));
     writeFileSync(resolve(root, 'triage-results/status.json'), JSON.stringify({
@@ -154,7 +167,7 @@ export function prepareHost(root, run = spawnSync) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     try {
         if (process.argv[2] === 'prepare') prepareHost(process.cwd());
-        else if (process.argv[2] === 'review-check') reviewCheck(process.cwd(), process.argv[3], process.argv[4] || '', process.argv[5]);
+        else if (process.argv[2] === 'review-check') reviewCheck(process.cwd(), process.argv[3], process.argv[4] || '', process.argv[5], resolve(tmpdir(), 'gh-aw/agent_output.json'));
         else throw new Error('Use prepare or review-check');
     } catch (error) {
         if (process.argv[2] === 'review-check') {

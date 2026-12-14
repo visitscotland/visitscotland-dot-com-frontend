@@ -69,6 +69,33 @@ function inputFixture() {
     };
 }
 
+test('planner tries a disclosed prepared security override when no compatible parent upgrade exists', () => {
+    const input = inputFixture();
+    input.releases.thing[0].version = '2.0.0';
+    const plan = planGroups(input);
+    assert.equal(plan.groups.length, 1);
+    const proposal = proposalFor(plan, plan.groups);
+    const edit = proposal.changes[0];
+    assert.equal(edit.name, 'thing@npm:^1.0.0');
+    assert.equal(edit.compatibility, 'parent-constraint-override');
+    assert.match(edit.reason, /overrides parent@1.0.0 requirement \^1.0.0/);
+    assert.equal(candidateManifest(input, proposal, input.manifest).resolutions[edit.name], '2.0.0');
+
+    edit.compatibility = 'within-parent-constraints';
+    assert.throws(() => candidateManifest(input, proposal, input.manifest), /parent constraint/);
+    edit.compatibility = 'parent-constraint-override';
+    input.paths.push({
+        ...input.paths[0],
+        name: 'safe-parent',
+        effectiveVersions: ['1.0.1'],
+    });
+    assert.throws(() => candidateManifest(input, proposal, input.manifest), /parent constraint/);
+    input.paths.pop();
+    input.paths[0].pathVerified = false;
+    assert.throws(() => candidateManifest(input, proposal, input.manifest), /parent constraint/);
+    assert.equal(planGroups(input).groups.length, 0);
+});
+
 test('planner targets vulnerable descriptors and chooses a prepared parent upgrade instead of safe copies', () => {
     const input = inputFixture();
     input.paths.push({
@@ -103,10 +130,11 @@ test('planner targets vulnerable descriptors and chooses a prepared parent upgra
     assert.equal(plan.groups[0].edits[0].name, 'parent');
     assert.equal(plan.groups[0].edits[0].value, '1.0.1');
     input.releases.parent[0].version = '2.0.0';
-    assert.equal(planGroups(input).groups.length, 0, 'A parent upgrade must satisfy its own parents');
+    assert.equal(planGroups(input).groups[0].edits[0].name, 'thing@npm:^0.9.0',
+        'An incompatible parent upgrade falls back to the prepared child security override');
     input.releases.parent = [];
-    assert.equal(planGroups(input).groups.length, 0);
-    assert.equal(planGroups(input).packages[0].disposition, 'requires-parent-upgrade');
+    assert.equal(planGroups(input).groups.length, 1);
+    assert.equal(planGroups(input).packages[0].recommendations[0].compatibility, 'parent-constraint-override');
     input.paths = [];
     assert.equal(planGroups(input).packages[0].disposition, 'unknown-path');
 });
@@ -450,6 +478,54 @@ test('rejected selectors and unsupported render commands remain in persisted fai
     }); }
 });
 
+test('review hydrates the complete host report and rejects invalid publication intent before writing', () => {
+    const { root, run } = fixture();
+    try {
+        const hash = prepareHost(root, run);
+        const validation = JSON.parse(readFileSync(join(root, 'triage-results/validation.json')));
+        const publicationPath = join(root, 'triage-results/publication.json');
+        const intent = {
+            type: 'create_pull_request',
+            title: 'Dependency security and pin refresh',
+            branch: validation.branch,
+            body: 'Truncated model report',
+        };
+        for (const invalid of [{
+            ...intent,
+            branch: 'wrong',
+        }, {
+            ...intent,
+            title: 'wrong',
+        }, {
+            ...intent,
+            type: 'noop',
+        }]) {
+            const original = JSON.stringify({
+                items: [invalid],
+            });
+            writeFileSync(publicationPath, original);
+            assert.throws(() => reviewCheck(root, hash, 'create_pull_request', 'true', publicationPath));
+            assert.equal(readFileSync(publicationPath, 'utf8'), original);
+        }
+        writeFileSync(publicationPath, JSON.stringify({
+            items: [intent, intent],
+        }));
+        assert.throws(() => reviewCheck(root, hash, 'create_pull_request', 'true', publicationPath));
+        writeFileSync(publicationPath, JSON.stringify({
+            items: [intent],
+            errors: [],
+        }));
+        reviewCheck(root, hash, 'create_pull_request', 'true', publicationPath);
+        const published = JSON.parse(readFileSync(publicationPath));
+        assert.equal(published.items[0].body, readFileSync(join(root, 'triage-results/pr-body.md'), 'utf8'));
+        assert.equal(published.items[0].branch, intent.branch);
+        assert.deepEqual(published.errors, []);
+    } finally { rmSync(root, {
+        recursive: true,
+        force: true,
+    }); }
+});
+
 test('compiled publication skips AI detection and requires the host body; no-op claims must match host evidence', () => {
     const source = YAML.parse(readFileSync(new URL('../.github/workflows/dependency-maintenance-agent.md', import.meta.url), 'utf8').split('---')[1]);
     const compiled = YAML.parse(readFileSync(new URL('../.github/workflows/dependency-maintenance-agent.lock.yml', import.meta.url), 'utf8'));
@@ -460,6 +536,12 @@ test('compiled publication skips AI detection and requires the host body; no-op 
     assert.ok(!compiled.jobs.safe_outputs.needs.includes('detection'));
     assert.match(compiled.jobs.safe_outputs.if, /has_patch == 'true'/);
     assert.match(compiled.jobs.safe_outputs.if, /needs.agent.result == 'success'/);
+    const hydration = compiled.jobs.agent.steps.find((step) => step.name === 'Verify immutable reviewed result and publication intent');
+    assert.match(hydration.run, /node ci\/dependency-host.mjs review-check/);
+    const hydrationIndex = compiled.jobs.agent.steps.indexOf(hydration);
+    for (const name of ['Upload agent output fallback artifact', 'Upload agent artifacts']) {
+        assert.ok(compiled.jobs.agent.steps.findIndex((step) => step.name === name) > hydrationIndex);
+    }
     const script = source.jobs.safe_outputs['pre-steps'].at(-1).with.script;
     const core = {
         info() {},

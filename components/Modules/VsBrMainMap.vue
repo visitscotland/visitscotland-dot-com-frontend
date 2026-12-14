@@ -174,7 +174,6 @@ import useGoogleMap from '~/composables/mainMap/useGoogleMap.ts';
 import useMapSearch from '~/composables/mainMap/useMapSearch.ts';
 import useMapMarkers from '~/composables/mainMap/useMapMarkers.ts';
 import useVerifyCookies from '~/composables/useVerifyCookies.ts';
-import checkFlag from '~/composables/checkFlags.ts';
 import cookieValues from '~/utls/required-cookies-data.ts';
 import VsBrMainMapSidebar from './VsBrMainMapSidebar.vue';
 
@@ -244,7 +243,9 @@ async function initialiseMap() {
         if (mapDisposed || !cookieCheck.cookiesAllowed.value || !mapContainer.value) return;
         googleMap.initMap(mapContainer.value);
     } catch {
-        isMapUnavailable.value = checkFlag('use-google-map');
+        // Google Maps couldn't be loaded, eg network issues,
+        // a Google outage or an ad blocker.
+        isMapUnavailable.value = true;
     } finally {
         mapInitialising = false;
     }
@@ -268,7 +269,7 @@ onMounted(async() => {
     // Google calls this when the API key is rejected after the script loads.
     // https://developers.google.com/maps/documentation/javascript/events#auth-errors
     (window as any).gm_authFailure = () => {
-        isMapUnavailable.value = checkFlag('use-google-map');
+        isMapUnavailable.value = true;
     };
 
     setupFeatureDestinations();

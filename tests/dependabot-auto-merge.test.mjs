@@ -23,7 +23,8 @@ test('lockfile fallback accepts stable patch/minor alignment but rejects unsafe 
 });
 
 test('privileged merge workflow verifies bot metadata, never checks out PR code, and binds actions to the reviewed head', () => {
-    assert.ok(workflow.on.pull_request_target);
+    assert.ok(workflow.on.pull_request);
+    assert.equal(workflow.on.pull_request_target, undefined);
     assert.match(workflow.jobs.evaluate.if, /dependabot\[bot\]/);
     assert.match(workflow.jobs.evaluate.if, /head.repo.full_name == github.repository/);
     assert.ok(workflow.jobs.evaluate.steps.some((step) => step.uses?.startsWith('dependabot/fetch-metadata@')));

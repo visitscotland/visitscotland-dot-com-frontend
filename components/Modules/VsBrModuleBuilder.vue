@@ -131,16 +131,10 @@
                 :module="item"
             />
             <component
-                v-else-if="checkFlag('use-google-map')"
+                v-else
                 :is="VsBrGoogleMapWithSidebar"
                 :module="item"
             />
-            <Suspense v-else>
-                <component
-                    :is="VsBrMapWithSidebar"
-                    :module="item"
-                />
-            </Suspense>
         </NuxtLazyHydrate>
 
         <VsBrSupplierListingModule
@@ -261,13 +255,11 @@ import VsBrPreviewError from '~/components/Modules/VsBrPreviewError.vue';
 
 import themeCalculator from '~/composables/themeCalculator.ts';
 import VsBrGoogleMapWithSidebar from './VsBrGoogleMapWithSidebar.vue';
-import checkFlag from '~/composables/checkFlags.ts';
 
 import useConfigStore from '~/stores/configStore.ts';
 
 const configStore = useConfigStore();
 
-const VsBrMapWithSidebar = defineAsyncComponent(() => import('~/components/Modules/VsBrMapWithSidebar.vue'));
 const VsBrMainMap = defineAsyncComponent(() => import('~/components/Modules/VsBrMainMap.vue'));
 
 const props = defineProps<{

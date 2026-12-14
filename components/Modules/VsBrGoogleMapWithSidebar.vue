@@ -5,6 +5,7 @@
         <VsRow class="vs-google-map-with-sidebar">
             <div
                 v-if="isSidebarVisible"
+                ref="sidebar"
                 class="vs-google-map-with-sidebar__sidebar"
                 :class="{ 'vs-google-map-with-sidebar__sidebar--error': isMapUnavailable }"
             >
@@ -174,12 +175,8 @@
                 }"
                 :zoom="6.5"
                 map-id="b55b94a250e703072014702e"
-                :map-bounds="{
-                    north: 63,
-                    south: 53.5,
-                    west: -8.7,
-                    east: 2,
-                }"
+                :map-bounds="PAN_BOUNDS"
+                :initial-view-is-scotland="false"
                 :google-maps-options="{
                     clickableIcons: false,
                     isFractionalZoomEnabled: true,
@@ -187,7 +184,7 @@
                 }"
                 :language-code="`${configStore.locale}`"
                 :ui-labels="uiLabels"
-                :is-fullscreen-enabled="!isMobile"
+                :is-fullscreen-enabled="false"
             >
                 <template #vs-google-map-marker>
                     <VsGoogleMapMarker
@@ -246,7 +243,6 @@ import { FULL_SHADED_PLACES, SHADED_AREA_STYLE } from '~/main-map-constants.ts';
 
 import useConfigStore from '~/stores/configStore.ts';
 import formatLink from '~/composables/formatLink.ts';
-import checkFlag from '~/composables/checkFlags.ts';
 import VsBrMapUnavailable from './VsBrMapUnavailable.vue';
 import type { BrxmFeature, MapSidebarFilter } from '~/types/types';
 
@@ -321,6 +317,25 @@ function getMarkerRef(feature: BrxmFeature) {
 }
 
 const sidebarBody = ref<HTMLElement | null>(null);
+const sidebar = ref<HTMLElement | null>(null);
+
+// Mainland plus every island group, Shetland included.
+const SCOTLAND_VIEW_BOUNDS = {
+    north: 60.9,
+    south: 54.6,
+    west: -7.7,
+    east: -0.7,
+};
+
+// How far the user can pan, reach extends a bit so user can center on outer areas.
+const PAN_BOUNDS = {
+    north: 63,
+    south: 53.5,
+    west: -16,
+    east: 2,
+};
+
+const MAP_EDGE_PADDING = 16;
 
 const regionFeatures = features.filter((feature: any) =>
     feature.properties?.category?.id === 'regions'
@@ -349,6 +364,32 @@ function regionStyle(feature: google.maps.Data.Feature): google.maps.Data.StyleO
     };
 }
 
+function frameScotland() {
+    if (!map) return;
+
+    const mapRect = map.getDiv().getBoundingClientRect();
+    const padding = {
+        top: MAP_EDGE_PADDING,
+        right: MAP_EDGE_PADDING,
+        bottom: MAP_EDGE_PADDING,
+        left: MAP_EDGE_PADDING,
+    };
+
+    if (sidebar.value && !isMobile.value) {
+        const sidebarRight = sidebar.value.getBoundingClientRect().right - mapRect.left;
+        const leftPadding = sidebarRight + MAP_EDGE_PADDING;
+
+        if (mapRect.width - leftPadding > mapRect.width * 0.4) {
+            padding.left = leftPadding;
+        }
+    } else if (isMobile.value) {
+        // Leave room for the open panel button in the top left corner.
+        padding.top = 56;
+    }
+
+    map.fitBounds(SCOTLAND_VIEW_BOUNDS, padding);
+}
+
 // Restyle the regions whenever the category, selection or hover changes.
 watch([selectedCategory, selectedFeature, hoveredRegionId], () => {
     map?.data.setStyle(regionStyle);
@@ -361,7 +402,7 @@ onMounted(async() => {
 
     // https://developers.google.com/maps/documentation/javascript/events#auth-errors
     (window as any).gm_authFailure = () => {
-        isMapUnavailable.value = checkFlag('use-google-map');
+        isMapUnavailable.value = true;
     };
 
     try {
@@ -369,7 +410,7 @@ onMounted(async() => {
     } catch {
         // Catch google maps unavailable error
         // Could be triggered by network issues, google outage or adblocker
-        isMapUnavailable.value = checkFlag('use-google-map');
+        isMapUnavailable.value = true;
         return;
     }
 
@@ -377,6 +418,11 @@ onMounted(async() => {
 
     map = googleMap.value?.$el?.querySelector('gmp-map')?.innerMap;
     if (!map) return;
+
+    // VsGoogleMap applies its center/zoom once 'maps' and 'marker' have
+    // loaded, wait for the same so our framing isn't overwritten.
+    await google.maps.importLibrary('marker');
+    frameScotland();
 
     // Shade non Scottish countries similar to the MainMap
     const layers = [
@@ -452,8 +498,7 @@ onMounted(async() => {
 });
 
 onBeforeUnmount(() => {
-    delete (window as any).gm_authFailure;
-});
+    delete (window as any).gm_authFailure;});
 
 const titleLabel = computed(() => {
     if (selectedCategory.value) {
