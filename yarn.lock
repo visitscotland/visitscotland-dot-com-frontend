@@ -476,26 +476,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@chromatic-com/playwright@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "@chromatic-com/playwright@npm:1.1.0"
+"@chromatic-com/playwright@npm:^1.1.1":
+  version: 1.1.1
+  resolution: "@chromatic-com/playwright@npm:1.1.1"
   dependencies:
-    "@chromaui/rrweb-snapshot": "npm:2.0.0-alpha.19-noAbsolute"
+    rrweb-snapshot: "npm:2.2.2"
   peerDependencies:
     "@playwright/test": ^1.0.0
   bin:
     archive-storybook: dist/bin/archive-storybook.mjs
     build-archive-storybook: dist/bin/build-archive-storybook.mjs
-  checksum: 10c0/6a0102823ee91b63106be30a68614382362aaf898aeeb2d88411dbc4584a788fcdaa17184879ebd72e5da20cd74902811ac4df39022a081683cd8480c813579d
-  languageName: node
-  linkType: hard
-
-"@chromaui/rrweb-snapshot@npm:2.0.0-alpha.19-noAbsolute":
-  version: 2.0.0-alpha.19-noAbsolute
-  resolution: "@chromaui/rrweb-snapshot@npm:2.0.0-alpha.19-noAbsolute"
-  dependencies:
-    postcss: "npm:^8.4.38"
-  checksum: 10c0/286c30cc7c6fe3488e19438b827b530da74143d903a9ba81ff27d823c51290276fb72c63f6ef3b67ab1b77d055b5f46ef949a3f193cc14817ea1dfdee6586d36
+  checksum: 10c0/f0cdd708272da9e8d158baba9a660e8d84764c66a1af4f1b7dbc07e1f1f138a08e8ff8347137b0fea59d3284c2f7fb058cfc1bdd99831bb3d991a694a0d3b4c9
   languageName: node
   linkType: hard
 
@@ -9733,7 +9724,7 @@ __metadata:
   dependencies:
     "@bloomreach/spa-sdk": "npm:^28.2.0"
     "@bloomreach/vue3-sdk": "npm:^22.0.5"
-    "@chromatic-com/playwright": "npm:^1.1.0"
+    "@chromatic-com/playwright": "npm:^1.1.1"
     "@googlemaps/js-api-loader": "npm:^2.1.3"
     "@nuxt/eslint-config": "npm:^1.17.0"
     "@pinia/nuxt": "npm:^1.0.3"
@@ -10469,7 +10460,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss@npm:^8.4.38, postcss@npm:^8.5.32":
+"postcss@npm:^8.5.32":
   version: 8.5.32
   resolution: "postcss@npm:8.5.32"
   dependencies:
@@ -11225,6 +11216,15 @@ __metadata:
   version: 1.0.0
   resolution: "rou3@npm:1.0.0"
   checksum: 10c0/c3d84fbb2dc3a1a4513beaac5cfc2f22753ab368bbe891a20dbb1c9f106564f1bc21071516cb771e7c0f0689ba84a841675ae4aeba6794eb82543b6dbb3a655e
+  languageName: node
+  linkType: hard
+
+"rrweb-snapshot@npm:2.2.2":
+  version: 2.2.2
+  resolution: "rrweb-snapshot@npm:2.2.2"
+  dependencies:
+    postcss: "npm:^8.5.32"
+  checksum: 10c0/90afc9e55b7681b4c35baa1f5f1c15700054eb2a13c867086e2cf3c8ca3bf8e215350feb4195981dd19633e5d98d5b1c2a1a259a9ad993284eb233fcf1b557f6
   languageName: node
   linkType: hard
 
