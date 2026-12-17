@@ -27,6 +27,8 @@
                         xl="12"
                     >
                         <VsMegalinkMultiImage
+                            :cookies-loaded="cookiesLoaded"
+                            :cookies-allowed="cookiesAllowed"
                             featured
                             :img-src="featuredLinks[0].image ? featuredLinks[0].image : ''"
                             :theme="theme"
@@ -72,6 +74,8 @@
                         :lg="getLgSize(index, links.length)"
                     >
                         <VsMegalinkMultiImage
+                            :cookies-loaded="cookiesLoaded"
+                            :cookies-allowed="cookiesAllowed"
                             :img-src="link.image ? link.image : ''"
                             :theme="theme"
                             :link-type="link.type"
@@ -115,6 +119,8 @@
                         xl="12"
                     >
                         <VsMegalinkMultiImage
+                            :cookies-loaded="cookiesLoaded"
+                            :cookies-allowed="cookiesAllowed"
                             featured
                             last-featured
                             :img-src="featuredLinks[1].image ? featuredLinks[1].image : ''"
@@ -159,6 +165,9 @@
 </template>
 
 <script lang="ts" setup>
+import useVerifyCookies from '~/composables/useVerifyCookies.ts';
+import cookieValues from '~/utls/required-cookies-data.ts';
+
  
  
 
@@ -179,6 +188,9 @@ import VsBrRichText from '~/components/Modules/VsBrRichText.vue';
 import useConfigStore from '~/stores/configStore.ts';
 
 import formatLink from '~/composables/formatLink.ts';
+
+const { cookiesLoaded, cookiesAllowed } = useVerifyCookies(cookieValues.youtube);
+
 
 const configStore = useConfigStore();
 

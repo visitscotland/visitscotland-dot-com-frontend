@@ -1,13 +1,12 @@
-export { };
+import type { CivicCookieControl } from '../utls/cookie-consent.ts';
+
+export {};
 
 declare global {
     interface Window {
-        bypassCookiesRequired?: boolean;
         bypassCookiesLoaded?: boolean;
-        dataLayer?: array;
-    };
-
-    const CookieControl: {
-        getCategoryConsent: (category) => boolean;
-    };
-};
+        bypassCookiesRequired?: boolean;
+        CookieControl?: CivicCookieControl;
+        dataLayer?: unknown[];
+    }
+}

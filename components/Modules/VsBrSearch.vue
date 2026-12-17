@@ -6,6 +6,8 @@
     >
         <div class="cludo-search-results__layout mb-300 mb-md-500">
             <VsEmbedWrapper
+                :cookies-loaded="cookiesLoaded"
+                :cookies-allowed="cookiesAllowed"
                 no-cookies-required
                 no-cookie-text="You need cookies enabled to view this content"
                 :error-text="configStore.getLabel('essentials.global', 'third-party-error')"
@@ -122,6 +124,9 @@
 </template>
 
 <script setup lang="ts">
+import useVerifyCookies from '~/composables/useVerifyCookies.ts';
+import cookieValues from '~/utls/required-cookies-data.ts';
+
 import type { Page } from '@bloomreach/spa-sdk';
 
 import {
@@ -153,6 +158,9 @@ import VsBrSearchWidget from './VsBrSearchWidget.vue';
 import VsBrSearchResults from './VsBrSearchResults.vue';
 import VsBrSearchSort from './VsBrSearchSort.vue';
 import type { SearchFilterCategory } from '~/types/types';
+
+const { cookiesLoaded, cookiesAllowed } = useVerifyCookies(cookieValues.embed);
+
 
 const page: Page | undefined = inject('page');
 const configStore = useConfigStore();

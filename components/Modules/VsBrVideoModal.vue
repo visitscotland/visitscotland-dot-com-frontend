@@ -8,6 +8,8 @@
             <VsRow>
                 <VsCol cols="12">
                     <VsVideo
+                        :cookies-loaded="cookiesLoaded"
+                        :cookies-allowed="cookiesAllowed"
                         :video-title="video.label"
                         :video-id="video.youtubeId
                             ? video.youtubeId
@@ -38,6 +40,10 @@
 </template>
 
 <script lang="ts" setup>
+import useVerifyCookies from '~/composables/useVerifyCookies.ts';
+import cookieValues from '~/utls/required-cookies-data.ts';
+
+
 /* eslint no-undef: 0 */
 
 import { toRefs } from 'vue';
@@ -47,6 +53,8 @@ import {
 } from '@visitscotland/component-library/components';
 
 import useConfigStore from '~/stores/configStore.ts';
+
+const { cookiesLoaded, cookiesAllowed } = useVerifyCookies(cookieValues.youtube);
 
 const configStore = useConfigStore();
 
