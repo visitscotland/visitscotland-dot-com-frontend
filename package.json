@@ -34,7 +34,7 @@
     "@chromatic-com/playwright": "^1.1.0",
     "@nuxt/eslint-config": "^1.17.0",
     "@types/google.maps": "^3.67.1",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "chromatic": "^18.18.0",
     "eslint": "^10.16.0",
     "husky": "^9.1.7",
