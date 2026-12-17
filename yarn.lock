@@ -4736,9 +4736,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"chromatic@npm:^18.18.0":
-  version: 18.18.0
-  resolution: "chromatic@npm:18.18.0"
+"chromatic@npm:^18.19.0":
+  version: 18.19.0
+  resolution: "chromatic@npm:18.19.0"
   dependencies:
     semver: "npm:^7.3.5"
   peerDependencies:
@@ -4761,7 +4761,7 @@ __metadata:
     chroma: dist/bin.cjs
     chromatic: dist/bin.cjs
     chromatic-cli: dist/bin.cjs
-  checksum: 10c0/e83c08703d98ef1acab521de0e26393ee312ffe06ab06c83953fd2ec76b75858b748f376c14fa3c1000037eb1fe14a319fba73fea3f167c0eedc259bdc57cb86
+  checksum: 10c0/1fecb1778197413829c1e972d868f8680c1b5e6359b17fd62892be1e03932f5551de799f6907624312d1e66b5614f5711090b1b2b29c206bb25359bad04115fd
   languageName: node
   linkType: hard
 
@@ -9733,7 +9733,7 @@ __metadata:
     "@types/node": "npm:^26.6.12"
     "@visitscotland/component-library": "npm:^5.92.0"
     axios: "npm:^1.22.0"
-    chromatic: "npm:^18.18.0"
+    chromatic: "npm:^18.19.0"
     commitizen: "npm:^4.3.2"
     cz-conventional-changelog: "npm:^3.3.0"
     eslint: "npm:^10.16.0"
