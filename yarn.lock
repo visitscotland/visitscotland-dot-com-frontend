@@ -549,6 +549,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@commitizen/config@npm:1.0.1":
+  version: 1.0.1
+  resolution: "@commitizen/config@npm:1.0.1"
+  dependencies:
+    strip-json-comments: "npm:^5.1.0"
+  checksum: 10c0/46d28e61073c4cf7880a03e1a94eabdbfff5c9a245f16f84cbef0687432742ca35221b3fc0b090744fa9bad2244bf2f2080eb0e9192cddb8417e31084b398dfd
+  languageName: node
+  linkType: hard
+
 "@commitlint/config-validator@npm:^20.5.0":
   version: 20.5.0
   resolution: "@commitlint/config-validator@npm:20.5.0"
@@ -4942,29 +4951,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"commitizen@npm:^4.3.2":
-  version: 4.3.2
-  resolution: "commitizen@npm:4.3.2"
+"commitizen@npm:^6.0.1":
+  version: 6.0.1
+  resolution: "commitizen@npm:6.0.1"
   dependencies:
+    "@commitizen/config": "npm:1.0.1"
     cachedir: "npm:2.4.0"
-    cz-conventional-changelog: "npm:3.3.0"
-    dedent: "npm:0.7.0"
-    detect-indent: "npm:6.1.0"
-    find-node-modules: "npm:^2.1.2"
-    find-root: "npm:1.1.0"
-    fs-extra: "npm:9.1.0"
-    glob: "npm:7.2.3"
+    dedent: "npm:1.7.2"
+    detect-indent: "npm:7.0.2"
     inquirer: "npm:8.2.7"
-    is-utf8: "npm:^0.2.1"
-    lodash: "npm:4.18.1"
     minimist: "npm:1.2.8"
-    strip-bom: "npm:4.0.0"
-    strip-json-comments: "npm:3.1.1"
   bin:
     commitizen: bin/commitizen
     cz: bin/git-cz
     git-cz: bin/git-cz
-  checksum: 10c0/6545bddf925df1c0fe41136d7fc7e7741dc4ebfe43cc86fbaf96d4459bcdf103e0bb06719c82055ad4837cbe1c468af822c326086839c8e7becd56d85e28dd28
+  checksum: 10c0/0a4860ba357a98394a1cbaea61e421606f17d9003501eed6bec0f41e897ddb78c3ac6b47ee5d64d408cfdd9cc24a8d2f5d319d582f755a7fe55b710d978ffbab
   languageName: node
   linkType: hard
 
@@ -5686,6 +5687,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"dedent@npm:1.7.2":
+  version: 1.7.2
+  resolution: "dedent@npm:1.7.2"
+  peerDependencies:
+    babel-plugin-macros: ^3.1.0
+  peerDependenciesMeta:
+    babel-plugin-macros:
+      optional: true
+  checksum: 10c0/acaff07cac355b93f17b1b17ebbb84d3cc55af6ab4b7814c3f505e061903e168bc6bf9ddce331552d64dee1525f0b4c549c9ade46aebfac6f69caaed74e90751
+  languageName: node
+  linkType: hard
+
 "deep-is@npm:^0.1.3":
   version: 0.1.4
   resolution: "deep-is@npm:0.1.4"
@@ -5797,7 +5810,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"detect-indent@npm:^7.0.2":
+"detect-indent@npm:7.0.2, detect-indent@npm:^7.0.2":
   version: 7.0.2
   resolution: "detect-indent@npm:7.0.2"
   checksum: 10c0/adb1334ca3fe516dc6817aff0a777540b88643ab92fe13a72d0f5d12721ca796ffdd0e5fedb7b45e6e82657156c6ad44f5d5758157f0439532ae7d07b595146b
@@ -9734,7 +9747,7 @@ __metadata:
     "@visitscotland/component-library": "npm:^5.92.0"
     axios: "npm:^1.22.0"
     chromatic: "npm:^18.19.1"
-    commitizen: "npm:^4.3.2"
+    commitizen: "npm:^6.0.1"
     cz-conventional-changelog: "npm:^3.3.0"
     eslint: "npm:^10.16.0"
     html-entities: "npm:^2.6.0"
@@ -12000,6 +12013,13 @@ __metadata:
   version: 3.1.1
   resolution: "strip-json-comments@npm:3.1.1"
   checksum: 10c0/9681a6257b925a7fa0f285851c0e613cc934a50661fa7bb41ca9cbbff89686bb4a0ee366e6ecedc4daafd01e83eee0720111ab294366fe7c185e935475ebcecd
+  languageName: node
+  linkType: hard
+
+"strip-json-comments@npm:^5.1.0":
+  version: 5.1.0
+  resolution: "strip-json-comments@npm:5.1.0"
+  checksum: 10c0/71d4d692bc5fd3a717787cfeae7cd0468c0607c2dd22c0e7ffbafad1bc71aa14c8f817cdcf6d0e217b670d386ce8f1451391fc4e880a3cd46b8f562b4c58aa34
   languageName: node
   linkType: hard
 
