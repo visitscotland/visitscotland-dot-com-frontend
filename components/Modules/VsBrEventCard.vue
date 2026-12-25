@@ -17,7 +17,7 @@
                 />
                 <div
                     v-if="event.tag"
-                    class="position-absolute top-0 start-0 mt-075 ms-075"
+                    class="vs-br-event-card__badge position-absolute top-0 start-0 mt-075 ms-075"
                 >
                     <VsBadge
                         class="rounded-1"
@@ -138,6 +138,9 @@ defineProps<{
     // Letter spacing isn't covered by the library, so it's set here.
     .vs-heading.vs-br-event-card__title {
         letter-spacing: -0.2px;
+    }
+    .vs-br-event-card__badge .vs-badge--highlight {
+        font-size: 18px;
     }
     .vs-detail.vs-br-event-card__teaser {
         line-height: 1.5;
