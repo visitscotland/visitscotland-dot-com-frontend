@@ -72,7 +72,23 @@
     "tar@npm:^7.5.4": "8.0.2",
     "glob@npm:^12.0.0": "14.0.6",
     "glob@npm:^13.0.0": "14.0.6",
-    "glob@npm:7.2.3": "14.0.6"
+    "glob@npm:7.2.3": "14.0.6",
+    "semver@npm:^6.3.1": "6.3.2",
+    "semver@npm:^7.5.3": "7.8.6",
+    "semver@npm:^7.3.5": "7.8.6",
+    "semver@npm:^7.7.4": "7.8.6",
+    "semver@npm:^7.7.3": "7.8.6",
+    "semver@npm:^6.0.0": "6.3.2",
+    "semver@npm:^7.7.2": "7.8.6",
+    "semver@npm:^7.8.5": "7.8.6",
+    "semver@npm:2 || 3 || 4 || 5": "5.7.3",
+    "semver@npm:^7.3.4": "7.8.6",
+    "semver@npm:^7.1.1": "7.8.6",
+    "semver@npm:^7.6.3": "7.8.6",
+    "minimatch@npm:^11.0.5": "11.0.10",
+    "minimatch@npm:^10.2.2": "11.0.10",
+    "minimatch@npm:^9.0.3 || ^10.1.2 || ^11.0.1": "11.0.10",
+    "tmp@npm:^0.0.33": "0.2.6"
   },
   "overrides": {
     "minimist": "latest"
